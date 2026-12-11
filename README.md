@@ -1,6 +1,6 @@
 # CreditDesk — Credit & Renegotiation Proposal Desk on Kubernetes (AWS)
 
-> A full-stack portfolio project by a senior front-end engineer from the Brazilian banking sector: the kind of internal credit tool I've built screens for at large banks — now with the **backend, messaging, cloud and Kubernetes operations** built end to end.
+> A full-stack portfolio project by a senior full stack engineer from the Brazilian banking sector: the kind of internal credit tool I've built for large banks — front end, **backend, messaging, AI worker, cloud and Kubernetes operations**, built end to end.
 
 This repository is two things at once:
 

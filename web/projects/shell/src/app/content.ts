@@ -11,29 +11,29 @@ export const PROFILE = {
   fullName: 'Vani Luiz dos Santos',
   photo: 'vani-santos.jpg',
   title: {
-    en: 'Senior Front-end Software Engineer',
-    pt: 'Engenheira de Software Front-end Sênior',
+    en: 'Senior Full Stack Software Engineer',
+    pt: 'Engenheira de Software Full Stack Sênior',
   } as Text,
   /** Same keywords as the LinkedIn headline. */
   tagline: {
-    en: 'Applied AI · Angular, TypeScript & Micro Frontends · React Native · AWS',
-    pt: 'Inteligência Artificial · Angular, TypeScript & Microfrontends · React Native · AWS',
+    en: 'AI Specialist · Angular, TypeScript & Micro Frontends · Java & Spring Boot · React Native · AWS',
+    pt: 'Especialista em IA · Angular, TypeScript & Microfrontends · Java & Spring Boot · React Native · AWS',
   } as Text,
   location: {
     en: 'Osasco, São Paulo, Brazil · remote',
     pt: 'Osasco – SP, Brasil · remoto',
   } as Text,
   headline: {
-    en: 'Angular and micro frontends for Brazilian banks — now building the backend and the platform under them, with AI as a daily engineering tool.',
-    pt: 'Angular e microfrontends para bancos brasileiros — agora construindo também o backend e a plataforma por baixo, com IA como ferramenta de engenharia no dia a dia.',
+    en: 'Full stack for Brazilian banks: Angular micro frontends, Java / Spring Boot APIs and the AWS + Kubernetes platform under them — with AI as a daily engineering tool.',
+    pt: 'Full stack para bancos brasileiros: microfrontends em Angular, APIs Java / Spring Boot e a plataforma AWS + Kubernetes por baixo — com IA como ferramenta de engenharia no dia a dia.',
   } as Text,
   summary: {
-    en: 'Senior Front-end Software Engineer with 8+ years in technology, applying AI to software development and specialised in Angular, TypeScript, micro frontends and scalable digital products for the financial sector (Bradesco, Itaú, Caixa and Santander). I use AI to support the technical analysis of demands, failure investigation, code review and the evaluation of implementation alternatives — always with human validation. Experience in application architecture, reusable components, REST APIs, RxJS, state management, CI/CD, observability, performance and code reviews, working with Product, Design, Back-end, iOS and Android. Expanding into mobile with React Native, Swift and SwiftUI.',
-    pt: 'Engenheira de Software Front-end Sênior com mais de 8 anos em tecnologia, atuando com Inteligência Artificial aplicada ao desenvolvimento de software e forte especialização em Angular, TypeScript, microfrontends e produtos digitais escaláveis para o setor financeiro (Bradesco, Itaú, Caixa e Santander). Uso IA como apoio à análise técnica de demandas, investigação de falhas, revisão de código e avaliação de alternativas de implementação, sempre com validação humana. Experiência em arquitetura de aplicações, componentes reutilizáveis, APIs REST, RxJS, gerenciamento de estado, CI/CD, observabilidade, performance e code reviews, em colaboração com Produto, Design, Back-end, iOS e Android. Ampliando a atuação mobile com React Native, Swift e SwiftUI.',
+    en: 'Senior Full Stack Software Engineer and AI specialist with 8+ years in technology, applying AI to software development, with strong expertise in Angular, TypeScript, micro frontends, Java / Spring Boot and scalable digital products for the financial sector (Bradesco, Itaú, Caixa and Santander). I use AI to support the technical analysis of demands, failure investigation, code review and the evaluation of implementation alternatives — always with human validation. Experience in application architecture, reusable components, REST APIs, RxJS, state management, CI/CD, observability, performance and code reviews, working with Product, Design, Back-end, iOS and Android. Expanding into mobile with React Native, Swift and SwiftUI.',
+    pt: 'Engenheira de Software Full Stack Sênior e especialista em Inteligência Artificial aplicada ao desenvolvimento de software, com mais de 8 anos em tecnologia e forte atuação em Angular, TypeScript, microfrontends, Java / Spring Boot e produtos digitais escaláveis para o setor financeiro (Bradesco, Itaú, Caixa e Santander). Uso IA como apoio à análise técnica de demandas, investigação de falhas, revisão de código e avaliação de alternativas de implementação, sempre com validação humana. Experiência em arquitetura de aplicações, componentes reutilizáveis, APIs REST, RxJS, gerenciamento de estado, CI/CD, observabilidade, performance e code reviews, em colaboração com Produto, Design, Back-end, iOS e Android. Ampliando a atuação mobile com React Native, Swift e SwiftUI.',
   } as Text,
   lookingFor: {
-    en: 'Open to Senior Front-end Engineer, Angular Developer, Software Engineer or Mobile Developer roles — remote, in Brazil or abroad.',
-    pt: 'Busco oportunidades como Engenheira Front-end Sênior, Desenvolvedora Angular, Engenheira de Software ou Desenvolvedora Mobile — remoto, no Brasil ou no exterior.',
+    en: 'Open to Senior Full Stack Engineer, AI Engineer, Senior Front-end Engineer, Angular Developer or Software Engineer roles — remote, in Brazil or abroad.',
+    pt: 'Busco oportunidades como Engenheira Full Stack Sênior, Engenheira de IA, Engenheira Front-end Sênior, Desenvolvedora Angular ou Engenheira de Software — remoto, no Brasil ou no exterior.',
   } as Text,
   links: {
     github: 'https://github.com/vanilds',
@@ -57,8 +57,8 @@ export const EXPERIENCE: Job[] = [
     company: 'Capgemini',
     client: 'Bradesco',
     role: {
-      en: 'Senior Front-end Engineering Analyst',
-      pt: 'Analista de Engenharia Front-End Sênior',
+      en: 'Senior Full Stack Engineer',
+      pt: 'Analista de Engenharia Full Stack Sênior',
     },
     period: { en: 'Oct 2025 – present', pt: 'out/2025 – atual' },
     place: { en: 'Remote', pt: 'Remoto' },
@@ -218,8 +218,33 @@ export const SKILLS: { group: Text; items: string[] }[] = [
     ],
   },
   {
-    group: { en: 'Mobile', pt: 'Mobile' },
-    items: ['React Native', 'Swift', 'SwiftUI'],
+    group: { en: 'Back-end', pt: 'Back-end' },
+    items: [
+      'Java',
+      'Spring Boot',
+      'REST APIs',
+      'PostgreSQL',
+      'RabbitMQ',
+      'Python',
+      'Keycloak (OIDC)',
+      'Testcontainers',
+    ],
+  },
+  {
+    group: { en: 'Cloud & DevOps', pt: 'Cloud e DevOps' },
+    items: [
+      'AWS',
+      'Azure',
+      'Firebase',
+      'Docker',
+      'Kubernetes (k3s)',
+      'Argo CD',
+      'Git',
+      'GitHub Actions',
+      'GitLab',
+      'Azure DevOps',
+      'CI/CD',
+    ],
   },
   {
     group: { en: 'Applied AI', pt: 'IA aplicada' },
@@ -231,23 +256,8 @@ export const SKILLS: { group: Text; items: string[] }[] = [
     ],
   },
   {
-    group: { en: 'Back-end', pt: 'Back-end' },
-    items: ['Java', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'Keycloak (OIDC)'],
-  },
-  {
-    group: { en: 'Cloud & DevOps', pt: 'Cloud e DevOps' },
-    items: [
-      'AWS',
-      'Azure',
-      'Firebase',
-      'Docker',
-      'Kubernetes (k3s)',
-      'Git',
-      'GitHub Actions',
-      'GitLab',
-      'Azure DevOps',
-      'CI/CD',
-    ],
+    group: { en: 'Mobile', pt: 'Mobile' },
+    items: ['React Native', 'Swift', 'SwiftUI'],
   },
   {
     group: { en: 'Data & observability', pt: 'Dados e observabilidade' },
