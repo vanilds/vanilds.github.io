@@ -4,7 +4,7 @@ Read this first in any new session. It records decisions and the current state s
 
 ## What this repo is
 
-- **Portfolio** of Vani Santos (Senior Front-end Engineer, Angular / micro frontends, Brazilian banking) — will be served by GitHub Pages at https://vanilds.github.io.
+- **Portfolio** of Vani Santos (Senior Full Stack Engineer and AI specialist — Angular / micro frontends, Java / Spring Boot, AWS; Brazilian banking; positioning changed from front-end to full stack on 2026-12-11) — will be served by GitHub Pages at https://vanilds.github.io.
 - **CreditDesk** — a demo back-office app inside the portfolio: credit and debt-renegotiation proposals for bank analysts. Opened from the portfolio's "Try the demo" button.
 - **Goal**: gain real backend + Ops experience (feedback from a rejected AI-lab application: missing backend design, Docker, Kubernetes). Depth over number of technologies — every tech must solve a real problem in the system and be explainable in an interview.
 

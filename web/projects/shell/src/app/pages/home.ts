@@ -54,8 +54,13 @@ import { SiteHeader } from './site-header';
             ><span>{{ i18n.t({ en: 'years in technology', pt: 'anos em tecnologia' }) }}</span>
           </li>
           <li>
-            <strong>7+</strong
-            ><span>{{ i18n.t({ en: 'years of front-end', pt: 'anos de front-end' }) }}</span>
+            <strong>E2E</strong
+            ><span>{{
+              i18n.t({
+                en: 'Angular · Java · AWS · Kubernetes',
+                pt: 'Angular · Java · AWS · Kubernetes',
+              })
+            }}</span>
           </li>
           <li>
             <strong>4</strong
@@ -80,8 +85,8 @@ import { SiteHeader } from './site-header';
         <h2>
           {{
             i18n.t({
-              en: 'A front-end engineer who understands the back end',
-              pt: 'Front-end que entende o back-end',
+              en: 'Full stack, from the screen to the cluster',
+              pt: 'Full stack, da tela ao cluster',
             })
           }}
         </h2>
@@ -261,8 +266,8 @@ import { SiteHeader } from './site-header';
         <h2>
           {{
             i18n.t({
-              en: 'Front-end depth, full-stack reach',
-              pt: 'Profundidade no front, alcance full-stack',
+              en: 'Full stack, from UI to cloud',
+              pt: 'Full stack, da interface à nuvem',
             })
           }}
         </h2>
@@ -304,8 +309,8 @@ import { SiteHeader } from './site-header';
         <h2>
           {{
             i18n.t({
-              en: 'Notes from the bank front line',
-              pt: 'Aprendizados do front-end bancário',
+              en: 'Notes from bank engineering',
+              pt: 'Aprendizados da engenharia bancária',
             })
           }}
         </h2>
