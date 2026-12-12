@@ -20,19 +20,19 @@ resources:
 images:
   - name: creditdesk-api
     newName: ghcr.io/vanilds/creditdesk-api
-    newTag: sha-f70b727
+    newTag: sha-b30d4da
   - name: creditdesk-ai-worker
     newName: ghcr.io/vanilds/creditdesk-ai-worker
-    newTag: sha-f70b727
+    newTag: sha-b30d4da
   - name: creditdesk-shell
     newName: ghcr.io/vanilds/creditdesk-shell
-    newTag: sha-f70b727
+    newTag: sha-b30d4da
   - name: creditdesk-mfe-customers
     newName: ghcr.io/vanilds/creditdesk-mfe-customers
-    newTag: sha-f70b727
+    newTag: sha-b30d4da
   - name: creditdesk-mfe-proposals
     newName: ghcr.io/vanilds/creditdesk-mfe-proposals
-    newTag: sha-f70b727
+    newTag: sha-b30d4da
 
 configMapGenerator:
   - name: creditdesk-config
