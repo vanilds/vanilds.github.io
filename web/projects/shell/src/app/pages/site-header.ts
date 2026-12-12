@@ -18,6 +18,14 @@ import { PROFILE } from '../content';
           i18n.t({ en: 'Resume', pt: 'Currículo' })
         }}</a>
         <a [href]="profile.links.github" target="_blank" rel="noopener">GitHub</a>
+        <a
+          class="play"
+          [href]="'/punch/?lang=' + i18n.lang()"
+          [title]="
+            i18n.t({ en: 'A fan game about not giving up', pt: 'Um fan game sobre não desistir' })
+          "
+          >🐒 {{ i18n.t({ en: 'Play Punch', pt: 'Jogar Punch' }) }}</a
+        >
         <button
           type="button"
           class="lang"
@@ -64,6 +72,18 @@ import { PROFILE } from '../content';
     nav a:hover,
     nav a.active {
       color: var(--ink);
+    }
+    nav a.play {
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    nav a.play:hover {
+      background: var(--orange);
+      color: var(--orange-ink, #1a1203);
     }
     .lang {
       font: 700 12px/1 var(--mono);

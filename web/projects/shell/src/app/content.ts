@@ -362,6 +362,16 @@ export const PROJECTS: ProjectCard[] = [
     },
     tags: ['AI', 'Lovable', 'SEO'],
   },
+  {
+    name: 'Punch — a journey to a hug',
+    url: 'https://vanilds.github.io/punch/',
+    urlLabel: 'vanilds.github.io/punch',
+    text: {
+      en: 'Atmospheric platformer inspired by Punch, the Ichikawa Zoo monkey, built from a recruiter’s request on LinkedIn with AI pair programming. Single file, no libraries: Canvas 2D, procedural art, Web Audio, touch controls.',
+      pt: 'Jogo de plataforma inspirado no Punch, o macaquinho do Zoológico de Ichikawa, feito a pedido de uma recrutadora no LinkedIn, com pair programming com IA. Um arquivo, sem bibliotecas: Canvas 2D, arte procedural, Web Audio, controles touch.',
+    },
+    tags: ['JavaScript', 'Canvas 2D', 'Web Audio', 'AI'],
+  },
 ];
 
 /** LinkedIn posts (bilingual carousels). Linked to the activity page. */

@@ -61,6 +61,10 @@ Done:
 - Gotcha: GitHub delays `schedule` workflows a lot — the 08:00 EC2 start ran at 15:39 (no-op, instance already running).
 - Gotcha (sandbox): `gh pr create` fails (GraphQL blocked) → `gh api repos/.../pulls`; merging a PR from here is blocked by the auto-mode classifier — the user merges.
 
+## Side projects in the shell
+
+- `web/projects/shell/public/punch/index.html` — fan game "Punch — a journey to a hug" (2026-12-12), served at https://vanilds.github.io/punch/ as a static asset (no Angular). Requested by recruiter Amanda Zanin on LinkedIn (Ori / Stray mood, "anything where you can hug him"). Single file: Canvas 2D, procedural art, Web Audio, touch buttons, PT/EN. Card in `PROJECTS` (`content.ts`) and a "Play Punch" / "Jogar Punch" pill in the site header (`site-header.ts`, `href=/punch/?lang=<portfolio lang>`; the game honours `?lang=pt|en`). The intro card uses `punch/punch.jpg` (photo supplied by the user, credited as "reprodução" — swap for a credited source if the zoo asks) also as `og:image`. The game opens on a story screen (`#intro`: Punch's real story + a message about not giving up after rejection) before play starts.
+
 ## Roadmap
 
 1. Phase 1 — CRUD backend (done): `api/` Spring Boot service for customers and proposals, Postgres + Flyway, CPF/CNPJ validation, pagination/filters, RFC 9457, OpenAPI, Testcontainers, `docker compose up`, `.devcontainer` for Codespaces.
