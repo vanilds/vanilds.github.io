@@ -34,17 +34,6 @@ import { SiteHeader } from './site-header';
             <a class="btn btn-ghost" [href]="profile.links.linkedin" target="_blank" rel="noopener"
               >LinkedIn ↗</a
             >
-            <a
-              class="btn"
-              href="/punch/"
-              [title]="
-                i18n.t({
-                  en: 'A fan game about not giving up',
-                  pt: 'Um fan game sobre não desistir',
-                })
-              "
-              >🐒 {{ i18n.t({ en: 'Play Punch', pt: 'Jogar Punch' }) }}</a
-            >
           </div>
         </div>
         <figure class="portrait">

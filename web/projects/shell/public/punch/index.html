@@ -7,6 +7,8 @@
 <meta name="description" content="Fan game de plataforma inspirado no Punch, o macaquinho do Zoológico de Ichikawa. Leve o Punch até a pelúcia e até a turma da fonte termal — e abrace ele quando quiser.">
 <meta property="og:title" content="Punch — uma jornada até um abraço">
 <meta property="og:description" content="Fan game de plataforma feito por Vani Santos. Dá pra abraçar o Punch.">
+<meta property="og:image" content="https://vanilds.github.io/punch/punch.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%92%3C/text%3E%3C/svg%3E">
 <style>
@@ -35,6 +37,9 @@
   #intro{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:6;padding:56px 16px 16px;box-sizing:border-box;overflow-y:auto;background:radial-gradient(ellipse at center,rgba(5,8,19,.25),rgba(5,8,19,.7))}
   #intro.on{display:flex}
   #intro .card{max-width:560px;width:100%;margin:auto;background:rgba(8,12,28,.74);border:1px solid rgba(255,226,180,.28);border-radius:20px;padding:26px 28px 22px;color:#f3e6d2;font:400 15.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;backdrop-filter:blur(6px);animation:in 1s ease both}
+  #intro .photo{margin:-26px -28px 16px;position:relative}
+  #intro .photo img{display:block;width:100%;height:180px;object-fit:cover;object-position:50% 30%;border-radius:20px 20px 0 0}
+  #intro .photo figcaption{position:absolute;right:10px;bottom:6px;font-size:10.5px;color:#fff;opacity:.7;text-shadow:0 1px 2px #000}
   #intro .k{margin:0;color:#f5a03a;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
   #intro h1{margin:8px 0 2px;font:600 46px/1 Georgia,'Times New Roman',serif;color:#ffe9c7;letter-spacing:.04em}
   #intro .sub{margin:0 0 14px;font:italic 400 18px/1.3 Georgia,serif;color:#ffd7a8}
@@ -46,7 +51,7 @@
   #intro .ctrl{font-size:12.5px;opacity:.7;margin:14px 0 0}
   #intro .src{font-size:11.5px;opacity:.5;margin:6px 0 0}
   body.intro #touch,body.intro #rot{display:none!important}
-  @media (max-height:520px){#intro{padding:50px 12px 10px;align-items:flex-start}#intro .card{max-width:780px;padding:14px 20px;font-size:13.5px;line-height:1.45}#intro h1{font-size:28px;margin:4px 0 0}#intro .sub{font-size:15px;margin-bottom:8px}#intro p{margin-bottom:6px}#intro blockquote{font-size:15px;margin:10px 0 12px;padding:8px 12px}#intro button{padding:9px 18px}#intro .ctrl{margin-top:8px}#intro .src{display:none}}
+  @media (max-height:520px){#intro{padding:50px 12px 10px;align-items:flex-start}#intro .card{max-width:780px;padding:14px 20px;font-size:13.5px;line-height:1.45}#intro h1{font-size:28px;margin:4px 0 0}#intro .sub{font-size:15px;margin-bottom:8px}#intro p{margin-bottom:6px}#intro blockquote{font-size:15px;margin:10px 0 12px;padding:8px 12px}#intro button{padding:9px 18px}#intro .ctrl{margin-top:8px}#intro .src{display:none}#intro .photo{float:right;margin:0 0 8px 16px;width:200px}#intro .photo img{height:150px;border-radius:12px}}
   @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
@@ -63,6 +68,7 @@
   <div class="tb" id="bh">♥</div><div class="tb" id="bj">⤒</div>
 </div>
 <div id="intro" class="on"><div class="card" role="dialog" aria-labelledby="iT">
+  <figure class="photo"><img src="punch.jpg" width="600" height="400" alt="" id="iImg"><figcaption id="iCap"></figcaption></figure>
   <p class="k" id="iK"></p>
   <h1 id="iT">PUNCH</h1>
   <p class="sub" id="iS"></p>
@@ -104,6 +110,8 @@ const TX = {
     i3: 'Em 2026 o mundo conheceu a história dele e passou a torcer. Aos poucos, o Punch foi se aproximando dos outros macacos, fez amigos e encontrou o seu lugar no grupo.',
     iQ: 'Não importam as circunstâncias da vida nem quem nos rejeite pelo caminho: a gente continua, abraçado ao que nos dá força. No final, a gente vence — e encontra as pessoas certas.',
     go: 'Começar a jornada →',
+    iAlt: 'O macaquinho Punch abraçando sua pelúcia de orangotango',
+    iCap: 'Foto: reprodução',
     iF: 'Fan game sem fins lucrativos, feito com carinho. Fonte: Zoológico de Ichikawa e imprensa (2026).',
     credit: 'Fan game de Vani Santos · inspirado no Punch, do Zoológico de Ichikawa (Japão)',
     best: 'melhor tempo', lang: 'EN'
@@ -129,6 +137,8 @@ const TX = {
     i3: 'In 2026 the whole world heard his story and started rooting for him. Little by little, Punch got closer to the other monkeys, made friends and found his place in the troop.',
     iQ: 'No matter what life throws at us or who rejects us along the way, we keep going, holding on to what gives us strength. In the end we win — and we find the right people.',
     go: 'Start the journey →',
+    iAlt: 'Punch the baby monkey hugging his orangutan plush',
+    iCap: 'Photo: reproduction',
     iF: 'Non-profit fan game, made with love. Source: Ichikawa Zoo and press coverage (2026).',
     credit: 'Fan game by Vani Santos · inspired by Punch, from Ichikawa Zoo (Japan)',
     best: 'best time', lang: 'PT'
@@ -138,7 +148,8 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
-let lang = store.get('punch.lang') || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+const qLang = new URLSearchParams(location.search).get('lang');
+let lang = (qLang === 'pt' || qLang === 'en' ? qLang : null) || store.get('punch.lang') || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
 if (lang !== 'pt' && lang !== 'en') lang = 'pt';
 const tr = k => TX[lang][k];
 
@@ -401,7 +412,8 @@ $('mute').addEventListener('click', () => { audio(); toggleMute(); cv.focus(); }
 function applyLang() {
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   $('lang').textContent = tr('lang'); $('rot').textContent = tr('rot');
-  for (const k of ['iK', 'i1', 'i2', 'i3', 'iQ', 'go', 'iF']) $(k).textContent = tr(k);
+  for (const k of ['iK', 'i1', 'i2', 'i3', 'iQ', 'go', 'iF', 'iCap']) $(k).textContent = tr(k);
+  $('iImg').alt = tr('iAlt');
   $('iS').textContent = tr('sub'); $('iC').textContent = touchMode ? tr('ctrlT') : tr('ctrlK'); $('back').textContent = tr('back0');
   $('eT').textContent = tr('endT'); $('eP').textContent = tr('endP');
   $('lL').textContent = tr('lights'); $('lH').textContent = tr('hugs'); $('lT').textContent = tr('time');

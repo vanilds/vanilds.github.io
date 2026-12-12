@@ -63,7 +63,7 @@ Done:
 
 ## Side projects in the shell
 
-- `web/projects/shell/public/punch/index.html` — fan game "Punch — a journey to a hug" (2026-12-12), served at https://vanilds.github.io/punch/ as a static asset (no Angular). Requested by recruiter Amanda Zanin on LinkedIn (Ori / Stray mood, "anything where you can hug him"). Single file: Canvas 2D, procedural art, Web Audio, touch buttons, PT/EN. Card in `PROJECTS` (`content.ts`) and a "Play Punch" button in the home hero (`href="/punch/"`). The game opens on a story screen (`#intro`: Punch's real story + a message about not giving up after rejection) before play starts.
+- `web/projects/shell/public/punch/index.html` — fan game "Punch — a journey to a hug" (2026-12-12), served at https://vanilds.github.io/punch/ as a static asset (no Angular). Requested by recruiter Amanda Zanin on LinkedIn (Ori / Stray mood, "anything where you can hug him"). Single file: Canvas 2D, procedural art, Web Audio, touch buttons, PT/EN. Card in `PROJECTS` (`content.ts`) and a "Play Punch" / "Jogar Punch" pill in the site header (`site-header.ts`, `href=/punch/?lang=<portfolio lang>`; the game honours `?lang=pt|en`). The intro card uses `punch/punch.jpg` (photo supplied by the user, credited as "reprodução" — swap for a credited source if the zoo asks) also as `og:image`. The game opens on a story screen (`#intro`: Punch's real story + a message about not giving up after rejection) before play starts.
 
 ## Roadmap
 
