@@ -98,9 +98,9 @@ const TX = {
     s2: 'Achou! Agora ele não anda mais sozinho.',
     hint: 'Segure H (ou ♥) para abraçar',
     s3: 'Está esfriando… dá pra sentir o vapor da fonte termal.',
-    s4: 'A turma abriu espaço na fonte. Punch não está mais sozinho.',
+    s4: 'A turma abriu espaço na fonte. Abraçamos o Punch — ele não está mais sozinho!',
     pet: 'carinho!',
-    endT: 'Punch está feliz 🧡', endP: 'Ele achou a pelúcia e uma turma para chamar de sua. Fique à vontade pra continuar abraçando.',
+    endT: 'Você venceu! 🏆', endP: 'Você abraçou o Punch e ganhou o jogo. Ele achou a pelúcia e uma turma para chamar de sua — no final, a gente sempre encontra as pessoas certas. 🧡',
     lights: 'luzes', hugs: 'abraços', time: 'tempo',
     again: 'Jogar de novo', back: 'Ver portfólio', back0: '← Portfólio',
     rot: '↻ Gire o celular para jogar melhor',
@@ -125,9 +125,9 @@ const TX = {
     s2: 'Found it! He will never walk alone again.',
     hint: 'Hold H (or ♥) to hug',
     s3: 'It is getting colder… you can feel the hot spring steam.',
-    s4: 'The troop made room in the spring. Punch is not alone anymore.',
+    s4: 'The troop made room in the spring. We hugged Punch — he is not alone anymore!',
     pet: 'pets!',
-    endT: 'Punch is happy 🧡', endP: 'He found his plush and a troop to call his own. Feel free to keep hugging.',
+    endT: 'You won! 🏆', endP: 'You hugged Punch and won the game. He found his plush and a troop to call his own — in the end, we always find the right people. 🧡',
     lights: 'lights', hugs: 'hugs', time: 'time',
     again: 'Play again', back: 'See portfolio', back0: '← Portfolio',
     rot: '↻ Turn your phone sideways for a better view',
@@ -874,7 +874,7 @@ function drawHUD() {
   txt(`${lightsGot}/${LIGHTS.length}`, 42, 27, `600 16px ${SANS}`, '#e8fffb', 1, 'left');
   heart(108, 27, 1.6, '#ff8fb1', 1);
   txt(String(hugs + pets), 120, 27, `600 16px ${SANS}`, '#ffe1ea', 1, 'left');
-  if (msg) {
+  if (msg && !$('end').classList.contains('on')) {
     const a = Math.min(1, msg.t / .6, (msg.dur - msg.t) / .8);
     txt(tr(msg.key), W / 2, 74, `italic 400 21px ${SERIF}`, '#fff1dc', a);
   }
