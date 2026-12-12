@@ -470,45 +470,31 @@ function enableTouch() { if (touchMode) return; touchMode = true; touchEl.classL
 if (window.matchMedia && matchMedia('(pointer: coarse)').matches) enableTouch();
 window.addEventListener('touchstart', enableTouch, { passive: true });
 
-/* ---------- ranking (Supabase) ---------- */
-// Both values are public by design (publishable key). Row-level security in
-// infra/supabase/punch.sql only lets visitors read runs and add new ones.
-const SUPABASE_URL = '';
-const SUPABASE_KEY = '';
-const ONLINE = !!(SUPABASE_URL && SUPABASE_KEY);
+/* ---------- ranking (AWS Lambda + DynamoDB, infra/aws/punch) ---------- */
+// Public function URL printed by infra/aws/punch/deploy.sh. Empty → leaderboard switched off.
+const PUNCH_API = '';
+const ONLINE = !!PUNCH_API;
 const board = { tab: 'fast', data: null, err: false, mine: null, rank: 0, loading: null };
 function typing(e) { const t = e.target; return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'); }
-async function sb(path, init) {
-  init = init || {};
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, Object.assign({}, init, {
-    headers: Object.assign({ apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, init.headers || {})
-  }));
+async function api(init) {
+  const r = await fetch(PUNCH_API, Object.assign({ headers: { 'Content-Type': 'application/json' } }, init || {}));
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r;
+  return r.json();
 }
 function loadBoard() {
   if (!ONLINE || board.loading) return board.loading;
   board.err = false;
-  const q = 'select=id,name,message,time_ms,lights,created_at';
-  board.loading = Promise.all([
-    sb(`punch_runs?${q}&order=time_ms.asc,lights.desc,created_at.asc&limit=10`).then(r => r.json()),
-    sb(`punch_runs?${q}&order=created_at.asc&limit=10`).then(r => r.json()),
-    sb(`punch_runs?${q}&message=not.is.null&order=created_at.desc&limit=40`).then(r => r.json())
-  ]).then(([fast, first, msgs]) => { board.data = { fast, first, msgs }; })
+  board.loading = fetch(PUNCH_API, { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => { board.data = { fast: d.fast || [], first: d.first || [], msgs: d.msgs || [] }; })
     .catch(() => { board.err = true; })
     .finally(() => { board.loading = null; renderBoards(); });
   return board.loading;
 }
 async function submitRun(name, message) {
   const body = { name, message: message || null, time_ms: Math.max(20000, Math.round(playT * 1000)), lights: lightsGot, hugs: hugs + pets, lang };
-  const r = await sb('punch_runs?select=id,time_ms,lights', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(body) });
-  const row = (await r.json())[0];
-  board.mine = row.id; board.rank = 0;
-  try {
-    const c = await sb(`punch_runs?select=id&or=(time_ms.lt.${row.time_ms},and(time_ms.eq.${row.time_ms},lights.gt.${row.lights}))`, { method: 'HEAD', headers: { Prefer: 'count=exact' } });
-    const m = /\/(\d+)$/.exec(c.headers.get('content-range') || '');
-    if (m) board.rank = +m[1] + 1;
-  } catch (e) { /* position is a nice-to-have */ }
+  const res = await api({ method: 'POST', body: JSON.stringify(body) });
+  board.mine = res.id; board.rank = res.rank || 0;
 }
 const mkEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fmtMs = ms => { const s = ms / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
