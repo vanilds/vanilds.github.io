@@ -472,7 +472,7 @@ window.addEventListener('touchstart', enableTouch, { passive: true });
 
 /* ---------- ranking (AWS Lambda + DynamoDB, infra/aws/punch) ---------- */
 // Public function URL printed by infra/aws/punch/deploy.sh. Empty → leaderboard switched off.
-const PUNCH_API = '';
+const PUNCH_API = 'https://4yjdjuad6bcm7gumzd3hgbhhfm0vzoor.lambda-url.us-east-1.on.aws/';
 const ONLINE = !!PUNCH_API;
 const board = { tab: 'fast', data: null, err: false, mine: null, rank: 0, loading: null };
 function typing(e) { const t = e.target; return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'); }
