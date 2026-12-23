@@ -2,12 +2,15 @@ name: EC2 start/stop
 
 # Saves AWS credit: the demo server runs only on weekdays, 08:00–20:00 (São Paulo).
 # Cron is in UTC: São Paulo is UTC-3, so 08:00 = 11:00 UTC and 20:00 = 23:00 UTC.
+# Exception: the demo stays on 24 h until KEEP_ON_UNTIL (scheduled stops before it are skipped); the weekday
+# schedule applies again afterwards.
 # Use "Run workflow" in the Actions tab to start/stop it by hand (e.g. before an interview).
 
 on:
   schedule:
     - cron: "0 11 * * 1-5"   # start
     - cron: "0 23 * * 1-5"   # stop
+    - cron: "0 23 2 1 *"     # stop at the end of the 24 h window (Sat 2027-01-02, 20:00); remove afterwards
   workflow_dispatch:
     inputs:
       action:
@@ -22,6 +25,9 @@ permissions:
 
 concurrency: ec2-schedule
 
+env:
+  KEEP_ON_UNTIL: "2027-01-02T23:00:00Z"   # 20:00 São Paulo
+
 jobs:
   ec2:
     runs-on: ubuntu-latest
@@ -33,6 +39,9 @@ jobs:
             echo "action=${{ inputs.action }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 11 * * 1-5" ]; then
             echo "action=start" >> "$GITHUB_OUTPUT"
+          elif [ "$(date -u +%s)" -lt "$(date -u -d "$KEEP_ON_UNTIL" +%s)" ]; then
+            echo "Demo is on 24 h until $KEEP_ON_UNTIL: skipping the scheduled stop."
+            echo "action=none" >> "$GITHUB_OUTPUT"
           else
             echo "action=stop" >> "$GITHUB_OUTPUT"
           fi
